@@ -13,9 +13,6 @@ class DevdocsMcp < Formula
     # Copy project files
     (libexec/"mcp").install Dir["*"]
  
-    # Install docker-compose.yml to etc
-    etc.install "docker-compose.yml" => "devdocs-mcp/docker-compose.yml"
- 
     # Install dependencies with uv
     cd libexec/"mcp" do
       system "uv", "sync"
@@ -36,27 +33,14 @@ class DevdocsMcp < Formula
  
     (bin/"devdocs-mcp-start").write <<~EOS
       #!/bin/bash
-      # Use docker-compose if available, otherwise fallback to docker run
-      COMPOSE_FILE="#{etc}/devdocs-mcp/docker-compose.yml"
-      if [ -f "$COMPOSE_FILE" ]; then
-        docker-compose -f "$COMPOSE_FILE" up -d devdocs
-      else
-        docker run --name devdocs -d -p 9292:9292 ghcr.io/freecodecamp/devdocs:latest
-      fi
+      docker run --name devdocs -d -p 9292:9292 ghcr.io/freecodecamp/devdocs:latest
       echo "DevDocs started at http://localhost:9292"
     EOS
  
     (bin/"devdocs-mcp-stop").write <<~EOS
       #!/bin/bash
-      # Use docker-compose if available, otherwise fallback to docker stop
-      COMPOSE_FILE="#{etc}/devdocs-mcp/docker-compose.yml"
-      if [ -f "$COMPOSE_FILE" ]; then
-        docker-compose -f "$COMPOSE_FILE" stop devdocs
-        docker-compose -f "$COMPOSE_FILE" rm -f devdocs
-      else
-        docker stop devdocs
-        docker rm devdocs
-      fi
+      docker stop devdocs
+      docker rm devdocs
       echo "DevDocs stopped"
     EOS
  
