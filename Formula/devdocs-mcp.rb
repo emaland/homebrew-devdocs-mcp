@@ -1,8 +1,8 @@
 class DevdocsMcp < Formula
   desc "Model Context Protocol server providing AI assistants access to DevDocs documentation"
   homepage "https://github.com/emaland/devdocs-mcp"
-  url "https://github.com/emaland/devdocs-mcp/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "2ec13ece5a502fa7c05013796788a6f4032e2cafb34cd2462f97bf802198c5c8"
+  url "https://github.com/emaland/devdocs-mcp/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "1b3108774e514cca440e8e106697123f511267b859a6b2e9b2002b0dddaed6d2"
   license "MIT"
 
   depends_on "python@3.12"
